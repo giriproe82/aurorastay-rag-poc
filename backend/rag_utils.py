@@ -46,7 +46,7 @@ def _get_client():
     if _client is None:
         _client = OpenAI(
             api_key=os.getenv("OPENAI_API_KEY"),
-            base_url=os.getenv("OPENAI_API_BASE") or None,
+            base_url=(os.getenv("OPENAI_API_BASE") or "").strip().rstrip("./") or None,
         )
     return _client
 
